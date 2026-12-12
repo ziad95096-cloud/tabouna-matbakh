@@ -19,6 +19,10 @@ export function ersimMenyu({ alaIdafa }) {
   const makan = document.querySelector("[data-menyu]");
   if (!makan) return;
 
+  // إعادة الرسم بتحصل كل ما المالك يحفظ، فلازم نفضي اللي قبله وإلا الأصناف تتكرر
+  makan.replaceChildren();
+  sharit?.replaceChildren();
+
   ASNAF.forEach((qism, i) => {
     // شريحة التصنيف
     const zar = document.createElement("button");
