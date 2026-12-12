@@ -5,7 +5,7 @@
    الأرقام كلها بتتعرض بـ se3r() عشان صيغة العملة تفضل واحدة.
    ========================================================================== */
 
-import { ASNAF_MAP } from "./tabouna-bayanat.js";
+import { ASNAF_MAP } from "./tabouna-bayanat.js?v=2";
 import { se3r } from "./tabouna-3omla.js";
 import { iftahTanbih, NUSUS } from "./tabouna-tanbih.js";
 

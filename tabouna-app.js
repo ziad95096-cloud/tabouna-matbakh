@@ -6,7 +6,7 @@
 
 import { SA3AT, sa3aNas, hala2, delwa2ti, jsonLdSa3at } from "./tabouna-sa3at.js";
 import { ersimMenyu } from "./tabouna-menu.js?v=4";
-import { bniSalla, zid } from "./tabouna-salla.js";
+import { bniSalla, zid } from "./tabouna-salla.js?v=3";
 import { bniHagz } from "./tabouna-hagz.js";
 import { bniTanbih, iftahTanbih, NUSUS } from "./tabouna-tanbih.js";
 import { bniIntro, harakatSuwar } from "./tabouna-intro.js";
