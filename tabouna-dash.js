@@ -326,7 +326,12 @@ function se33arMo3ayna() {
       try {
         const w = makan.mo3ayna.contentWindow;
         const q = w && w.document.getElementById("menyu");
-        if (q) w.scrollTo({ top: q.getBoundingClientRect().top + w.scrollY, behavior: "smooth" });
+        if (q) {
+          const y = q.getBoundingClientRect().top + (w.scrollY || w.document.body.scrollTop);
+          // صفحة العرض بتسكرول على body مش على window
+          w.scrollTo({ top: y, behavior: "smooth" });
+          w.document.body.scrollTo({ top: y, behavior: "smooth" });
+        }
       } catch { /* فريم من أصل تاني: نسيبها */ }
     }, ms)
   );
