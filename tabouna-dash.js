@@ -257,11 +257,16 @@ function haddithMo3ayna() {
   makan.mo3ayna.src = `/?t=${Date.now()}`;
   // الفريم بيعمل سكرول لنفسه على قسم المنيو؛ لو حطينا # في اللينك المتصفح بيزحلق الصفحة الأم كلها
   makan.mo3ayna.addEventListener("load", () => {
-    try {
-      const w = makan.mo3ayna.contentWindow;
-      const q = w && w.document.getElementById("menyu");
-      if (q) w.scrollTo(0, q.getBoundingClientRect().top + w.scrollY);
-    } catch { /* فريم من أصل تاني: نسيبها */ }
+    // المنيو بيتجاب من الـ API بعد التحميل، فبنحاول كذا مرة لحد ما القسم يظهر
+    [0, 300, 800, 1500, 2500].forEach((ms) =>
+      setTimeout(() => {
+        try {
+          const w = makan.mo3ayna.contentWindow;
+          const q = w && w.document.getElementById("menyu");
+          if (q) w.scrollTo({ top: q.getBoundingClientRect().top + w.scrollY, behavior: "smooth" });
+        } catch { /* فريم من أصل تاني: نسيبها */ }
+      }, ms)
+    );
   });
 }
 
