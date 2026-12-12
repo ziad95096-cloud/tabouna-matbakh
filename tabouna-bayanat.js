@@ -20,10 +20,41 @@ export function hazem(asnaf, ts) {
   AKHIR_TAHDITH = ts || "";
 }
 
-export async function hamilMenyu() {
-  const rad = await fetch("/api/menu", { cache: "no-store" });
+/* آخر منيو ناجح بيتخزن في المتصفح. لو السيرفر وقع أو الكوتة خلصت، الصفحة
+   بتعرض النسخة دي بدل ما تفضل فاضية. */
+const MIFTAH_MAHALLI = "tabouna-menu-akhir";
+
+export function hifzMahalli(asnaf, ts) {
+  try {
+    localStorage.setItem(MIFTAH_MAHALLI, JSON.stringify({ asnaf, ts }));
+  } catch {
+    /* التخزين المحلي مقفول (تصفح خفي مثلًا) — مش مشكلة، بنكمل عادي */
+  }
+}
+
+export function qraMahalli() {
+  try {
+    const kham = localStorage.getItem(MIFTAH_MAHALLI);
+    if (!kham) return null;
+    const bayan = JSON.parse(kham);
+    if (!Array.isArray(bayan?.asnaf) || !bayan.asnaf.length) return null;
+    return bayan;
+  } catch {
+    return null;
+  }
+}
+
+/* hayy=true بيقرا من غير كاش الحافة، وده اللي البولينج بيستخدمه عشان
+   التعديل يبان في ٣ ثواني. القراءة العادية بتاخد كاش الحافة (سريعة ورخيصة). */
+export async function hamilMenyu({ hayy = false } = {}) {
+  // سويتش للتجربة بس: بيحاكي فشل السيرفر عشان نتأكد إن النسخة المحلية بتظهر
+  if (new URLSearchParams(location.search).has("tajriba-fashal")) {
+    throw new Error("فشل محاكى للتجربة");
+  }
+  const rad = await fetch(hayy ? "/api/menu?live=1" : "/api/menu", { cache: "no-store" });
   if (!rad.ok) throw new Error("المنيو مش راضي يتحمل");
   const bayan = await rad.json();
   hazem(bayan.asnaf, bayan.ts);
+  hifzMahalli(bayan.asnaf, bayan.ts);
   return bayan;
 }

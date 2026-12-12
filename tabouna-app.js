@@ -5,12 +5,12 @@
    ========================================================================== */
 
 import { SA3AT, sa3aNas, hala2, delwa2ti, jsonLdSa3at } from "./tabouna-sa3at.js";
-import { ersimMenyu } from "./tabouna-menu.js?v=2";
+import { ersimMenyu } from "./tabouna-menu.js?v=3";
 import { bniSalla, zid } from "./tabouna-salla.js";
 import { bniHagz } from "./tabouna-hagz.js";
 import { bniTanbih, iftahTanbih, NUSUS } from "./tabouna-tanbih.js";
 import { bniIntro, harakatSuwar } from "./tabouna-intro.js";
-import { hamilMenyu, AKHIR_TAHDITH } from "./tabouna-bayanat.js";
+import { hamilMenyu, qraMahalli, hifzMahalli, hazem, AKHIR_TAHDITH } from "./tabouna-bayanat.js";
 
 /* ---- ساعات العمل: الجدول + الحالة، من SA3AT ---- */
 
@@ -127,21 +127,30 @@ async function ersimWaTabe3() {
     akherTs = awel.ts;
     ersimMenyu({ alaIdafa: (id) => zid(id) });
   } catch {
-    const makan = document.querySelector("[data-menyu]");
-    if (makan) makan.innerHTML = '<p class="menu-ghalat">المنيو مش راضي يتحمل. جرّب تحديث الصفحة.</p>';
-    return;
+    // السيرفر وقع أو الكوتة خلصت: بنعرض آخر نسخة محفوظة في المتصفح
+    const mahalli = qraMahalli();
+    const makanEl = document.querySelector("[data-menyu]");
+    if (mahalli) {
+      hazem(mahalli.asnaf, mahalli.ts);
+      ersimMenyu({ alaIdafa: (id) => zid(id) });
+      akherTs = mahalli.ts;
+    } else if (makanEl) {
+      // مفيش نسخة محفوظة أصلًا: رسالة قصيرة بدل شاشة مكسورة
+      makanEl.innerHTML = '<p class="menu-ghalat">المنيو بيحدّث… جرّب تحديث الصفحة بعد لحظة.</p>';
+      return;
+    }
   }
 
   setInterval(async () => {
     if (document.hidden) return;
     try {
-      const rad = await fetch("/api/menu", { cache: "no-store" });
+      const rad = await fetch("/api/menu?live=1", { cache: "no-store" });
       if (!rad.ok) return;
       const bayan = await rad.json();
       if (bayan.ts === akherTs) return;
       akherTs = bayan.ts;
-      const { hazem } = await import("./tabouna-bayanat.js");
       hazem(bayan.asnaf, bayan.ts);
+      hifzMahalli?.(bayan.asnaf, bayan.ts);
       ersimMenyu({ alaIdafa: (id) => zid(id) });
     } catch {
       /* الشبكة قطعت لحظة؟ نحاول تاني في الدورة اللي بعدها */
