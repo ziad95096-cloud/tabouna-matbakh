@@ -398,7 +398,7 @@ async function rgou3() {
 
 function haddithMo3ayna() {
   // إعادة تحميل الـiframe بتقرا /api/menu من جديد
-  makan.mo3ayna.src = `/?t=${Date.now()}#menyu`;
+  makan.mo3ayna.src = `/?live=1&t=${Date.now()}#menyu`;
   se33arMo3ayna();
   // الفريم بيعمل سكرول لنفسه على قسم المنيو؛ لو حطينا # في اللينك المتصفح بيزحلق الصفحة الأم كلها
   makan.mo3ayna.addEventListener("load", () => {

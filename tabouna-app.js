@@ -5,12 +5,12 @@
    ========================================================================== */
 
 import { SA3AT, sa3aNas, hala2, delwa2ti, jsonLdSa3at } from "./tabouna-sa3at.js";
-import { ersimMenyu } from "./tabouna-menu.js?v=5";
-import { bniSalla, zid } from "./tabouna-salla.js?v=3";
+import { ersimMenyu } from "./tabouna-menu.js?v=6";
+import { bniSalla, zid } from "./tabouna-salla.js?v=4";
 import { bniHagz } from "./tabouna-hagz.js";
 import { bniTanbih, iftahTanbih, NUSUS } from "./tabouna-tanbih.js";
 import { bniIntro, harakatSuwar } from "./tabouna-intro.js";
-import { hamilMenyu, qraMahalli, hifzMahalli, hazem, AKHIR_TAHDITH } from "./tabouna-bayanat.js?v=2";
+import { hamilMenyu, hamilStatik, qraMahalli, hifzMahalli, hazem, AKHIR_TAHDITH } from "./tabouna-bayanat.js?v=3";
 
 /* ---- ساعات العمل: الجدول + الحالة، من SA3AT ---- */
 
@@ -122,23 +122,53 @@ harakatSuwar();
    لو صاحب المطعم حفظ حاجة جديدة، عشان الشاشة م ترعش من غير سبب. */
 async function ersimWaTabe3() {
   let akherTs = AKHIR_TAHDITH;
+  let akherWaqtHamal = 0;
   try {
     const awel = await hamilMenyu();
     akherTs = awel.ts;
+    akherWaqtHamal = Date.now();
     ersimMenyu({ alaIdafa: (id) => zid(id) });
   } catch {
-    // السيرفر وقع أو الكوتة خلصت: بنعرض آخر نسخة محفوظة في المتصفح
+    // السيرفر وقع أو الكوتة خلصت: النسخة المحلية الأول، وبعدين النسخة الستاتيك
     const mahalli = qraMahalli();
     const makanEl = document.querySelector("[data-menyu]");
-    if (mahalli) {
-      hazem(mahalli.asnaf, mahalli.ts);
+    let mnSura = mahalli;
+    if (!mnSura) {
+      try {
+        mnSura = await hamilStatik();
+      } catch {
+        mnSura = null;
+      }
+    }
+    if (mnSura) {
+      hazem(mnSura.asnaf, mnSura.ts);
       ersimMenyu({ alaIdafa: (id) => zid(id) });
-      akherTs = mahalli.ts;
+      akherTs = mnSura.ts;
     } else if (makanEl) {
       // مفيش نسخة محفوظة أصلًا: رسالة قصيرة بدل شاشة مكسورة
       makanEl.innerHTML = '<p class="menu-ghalat">المنيو بيحدّث… جرّب تحديث الصفحة بعد لحظة.</p>';
       return;
     }
+  }
+
+  // البولينج كل ٣ ثواني للمالك بس: تاب الداشبورد أو المعاينة اللي جواه.
+  // الصفحة العامة بتتحمل مرة، وبتراجع لما التاب يرجع للواجهة.
+  const HAYY = new URLSearchParams(location.search).has("live") || window.parent !== window;
+  if (!HAYY) {
+    document.addEventListener("visibilitychange", async () => {
+      if (document.hidden) return;
+      if (Date.now() - akherWaqtHamal < 30_000) return; // مش محتاج نضرب السيرفر على كل تبديل
+      try {
+        const bayan = await hamilMenyu({ hayy: true });
+        akherWaqtHamal = Date.now();
+        if (bayan.ts === akherTs) return;
+        akherTs = bayan.ts;
+        ersimMenyu({ alaIdafa: (id) => zid(id) });
+      } catch {
+        /* فشل؟ نفضل على اللي معروض */
+      }
+    });
+    return;
   }
 
   setInterval(async () => {

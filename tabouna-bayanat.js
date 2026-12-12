@@ -44,6 +44,17 @@ export function qraMahalli() {
   }
 }
 
+/* نسخة ستاتيك في الريبو: بتشتغل لأول زائر حتى لو الـKV أو الـAPI واقعين،
+   لأن الملف نفسه بيتقدم من حافة Cloudflare مش من الدالة. */
+export async function hamilStatik() {
+  const rad = await fetch("/menyu-akhir.json", { cache: "force-cache" });
+  if (!rad.ok) throw new Error("مفيش نسخة ستاتيك");
+  const bayan = await rad.json();
+  if (!Array.isArray(bayan?.asnaf) || !bayan.asnaf.length) throw new Error("النسخة الستاتيك فاضية");
+  hazem(bayan.asnaf, bayan.ts);
+  return bayan;
+}
+
 /* hayy=true بيقرا من غير كاش الحافة، وده اللي البولينج بيستخدمه عشان
    التعديل يبان في ٣ ثواني. القراءة العادية بتاخد كاش الحافة (سريعة ورخيصة). */
 export async function hamilMenyu({ hayy = false } = {}) {
