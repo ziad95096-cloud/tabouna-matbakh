@@ -8,8 +8,16 @@
 const AQSHA_ASNAF = 400;
 const AQSHA_TAFSIL = 80;
 
+/* الصورة: يا لينك جوه الموقع بتاعنا، يا لينك https من بره. أي حاجة تانية بتتشال */
+export function suraSahiha(z) {
+  const n = String(z ?? "").trim().slice(0, 300);
+  if (/^\/api\/sura\?id=[a-z0-9-]{1,40}(&v=\d+)?$/.test(n)) return n;
+  if (/^https:\/\/[^\s"'<>]+$/.test(n)) return n;
+  return "";
+}
+
 const nass = (z, had = 80) => String(z ?? "").replace(/\s+/g, " ").trim().slice(0, had);
-const idSahih = (z) => /^[a-z0-9-]{1,40}$/.test(String(z ?? "")) ? String(z) : "";
+export const idSahih = (z) => /^[a-z0-9-]{1,40}$/.test(String(z ?? "")) ? String(z) : "";
 
 export function se3rSahih(z) {
   const raqam = Number(z);
@@ -38,6 +46,7 @@ export function nazifMenyu(kham) {
         wasf: nass(sinf.wasf, 140),
         se3r,
         ...(nass(sinf.wsm, 24) ? { wsm: nass(sinf.wsm, 24) } : {}),
+        ...(suraSahiha(sinf.sura) ? { sura: suraSahiha(sinf.sura) } : {}),
       });
       adad += 1;
     }

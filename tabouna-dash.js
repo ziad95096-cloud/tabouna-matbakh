@@ -79,6 +79,149 @@ function khil(hadath, nass) {
   return lab;
 }
 
+/* ---------- صور الأصناف ---------- */
+
+/* بنصغّر الصورة في المتصفح قبل الرفع: عرض ٨٠٠px كفاية للكارت، والجودة بتنزل
+   لحد ما الحجم يوصل تحت ٢٠٠KB، عشان الرفع يبقى سريع والـKV تفضل خفيفة. */
+const AQSHA_SURA = 200 * 1024;
+
+async function sghirSura(file) {
+  const bitmap = await createImageBitmap(file);
+  const nisba = Math.min(1, 800 / bitmap.width);
+  const wasf = Math.round(bitmap.width * nisba);
+  const toul = Math.round(bitmap.height * nisba);
+  const lawha = document.createElement("canvas");
+  lawha.width = wasf;
+  lawha.height = toul;
+  lawha.getContext("2d").drawImage(bitmap, 0, 0, wasf, toul);
+  bitmap.close?.();
+  let jawda = 0.82;
+  let data = lawha.toDataURL("image/jpeg", jawda);
+  // base64 بياخد ~1.37 من الحجم الأصلي
+  while (data.length > AQSHA_SURA * 1.37 && jawda > 0.4) {
+    jawda -= 0.12;
+    data = lawha.toDataURL("image/jpeg", jawda);
+  }
+  return data;
+}
+
+/* بيرفع الصورة على السيرفر وبيرجّع اللينك اللي بيتحفظ في المنيو */
+async function irfa3Sura(id, dataUrl) {
+  const rad = await fetch("/api/sura", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ id, dataUrl }),
+  });
+  const natiga = await rad.json().catch(() => ({}));
+  if (rad.status === 401) throw new Error("الجلسة خلصت، سجّل دخول تاني");
+  if (!rad.ok) throw new Error(natiga.ghalat || "الرفع فشل");
+  return natiga.url;
+}
+
+function suraHadhf(id) {
+  return fetch("/api/sura", {
+    method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ id, hadhf: true }),
+  });
+}
+
+/* بلوك الصورة جوه صف الصنف: معاينة ٤:٣ + رفع + لينك + شيل */
+function blokSura(sinf, alaTaghyir) {
+  const blok = document.createElement("div");
+  blok.className = "dash-su";
+
+  const mu3ayna = document.createElement("img");
+  mu3ayna.className = "dash-su-mu3ayna";
+  mu3ayna.alt = "";
+  mu3ayna.hidden = !sinf.sura;
+  if (sinf.sura) mu3ayna.src = sinf.sura;
+
+  const bla = document.createElement("span");
+  bla.className = "dash-su-bla";
+  bla.textContent = "مفيش صورة";
+  bla.hidden = !!sinf.sura;
+
+  const rfi3 = document.createElement("button");
+  rfi3.type = "button";
+  rfi3.className = "dash-su-zar";
+  rfi3.textContent = "ارفع صورة";
+
+  const milaf = document.createElement("input");
+  milaf.type = "file";
+  milaf.accept = "image/*";
+  milaf.hidden = true;
+  milaf.setAttribute("aria-label", `صورة ${sinf.ism}`);
+
+  const rabt = document.createElement("input");
+  rabt.className = "dash-su-rabt";
+  rabt.placeholder = "أو الصق لينك صورة (https://…)";
+  rabt.setAttribute("aria-label", "لينك صورة الصنف");
+  rabt.value = /^https?:/.test(sinf.sura || "") ? sinf.sura : "";
+
+  const shil = document.createElement("button");
+  shil.type = "button";
+  shil.className = "dash-su-shil";
+  shil.textContent = "شيل الصورة";
+  shil.hidden = !sinf.sura;
+
+  function warri(url) {
+    sinf.sura = url || undefined;
+    if (!sinf.sura) delete sinf.sura;
+    mu3ayna.hidden = !sinf.sura;
+    bla.hidden = !!sinf.sura;
+    shil.hidden = !sinf.sura;
+    if (sinf.sura) mu3ayna.src = sinf.sura;
+    else {
+      mu3ayna.removeAttribute("src");
+      rabt.value = "";
+    }
+    alaTaghyir();
+  }
+
+  rfi3.addEventListener("click", () => milaf.click());
+
+  milaf.addEventListener("change", async () => {
+    const file = milaf.files?.[0];
+    milaf.value = "";
+    if (!file) return;
+    if (!file.type.startsWith("image/")) return tost("الملف مش صورة", true);
+    rfi3.disabled = true;
+    rfi3.textContent = "بيصغّر…";
+    try {
+      const dataUrl = await sghirSura(file);
+      rfi3.textContent = "بيرفع…";
+      const url = await irfa3Sura(sinf.id, dataUrl);
+      warri(url);
+      tost("الصورة اترفعت ✓ اضغط حفظ التعديلات");
+    } catch (e) {
+      tost(String(e.message || e), true);
+    } finally {
+      rfi3.disabled = false;
+      rfi3.textContent = "ارفع صورة";
+    }
+  });
+
+  rabt.addEventListener("change", () => {
+    const n = rabt.value.trim();
+    if (!n) return warri("");
+    if (!/^https:\/\//.test(n)) return tost("اللينك لازم يبدأ بـ https://", true);
+    warri(n);
+  });
+
+  shil.addEventListener("click", async () => {
+    warri("");
+    try {
+      await suraHadhf(sinf.id);
+    } catch {
+      /* الصورة هتتشال من المنيو على أي حال، والملف الزايد بيتشال مع الرجوع للأصل */
+    }
+  });
+
+  blok.append(mu3ayna, bla, rfi3, milaf, rabt, shil);
+  return blok;
+}
+
 function ersim() {
   makan.tahrir.replaceChildren();
 
@@ -170,6 +313,7 @@ function ersim() {
       });
 
       satr.append(khil(ism, "الاسم"), khil(wasf, "الوصف"), khil(se3r, "السعر"), khil(wsm, "الوسم"), hadhf);
+      satr.appendChild(blokSura(sinf, () => sajjilMutalawith(true)));
       kart.appendChild(satr);
     });
 

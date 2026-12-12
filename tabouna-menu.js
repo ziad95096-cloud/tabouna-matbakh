@@ -7,6 +7,13 @@
 import { ASNAF } from "./tabouna-bayanat.js";
 import { se3r } from "./tabouna-3omla.js";
 
+/* الصورة جاية من بيانات المالك، فبنهربها قبل ما نحطها في HTML */
+const suraAmina = (z) => String(z).replace(/[<>"']/g, (c) => ({ "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+/* الأصناف اللي مفيهاش صورة بتاخد طبق من الهوية بدل مربع مكسور */
+const AYQONAT_SURA =
+  '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="13" r="7"/><circle cx="12" cy="13" r="3.2"/><path d="M8 4.6c.9-.9.9-1.9 0-2.8M12 4.6c.9-.9.9-1.9 0-2.8M16 4.6c.9-.9.9-1.9 0-2.8"/></svg>';
+
 export function ersimMenyu({ alaIdafa }) {
   const sharit = document.querySelector("[data-tsnif-sharit]");
   const makan = document.querySelector("[data-menyu]");
@@ -46,7 +53,12 @@ export function ersimMenyu({ alaIdafa }) {
     qism.asnaf.forEach((sinf) => {
       const li = document.createElement("li");
       li.className = "sinf";
+      // كل صف بقى فيه بلوك صورة (صورة أو بديل)، فالشبكة بتاخد عمود الصورة دايمًا
+      li.classList.add("sinf-fih-su");
       li.innerHTML = `
+        ${sinf.sura
+          ? `<img class="su" src="${suraAmina(sinf.sura)}" alt="" loading="lazy" decoding="async">`
+          : `<span class="su su-bla" aria-hidden="true">${AYQONAT_SURA}</span>`}
         <span class="sinf-ism">${sinf.ism}${sinf.wsm ? `<span class="wsm">${sinf.wsm}</span>` : ""}</span>
         <span class="sinf-sher2">
           <span class="sinf-se3r">${se3r(sinf.se3r)}</span>

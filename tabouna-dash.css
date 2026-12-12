@@ -150,3 +150,30 @@ h1,h2,h3{margin:0;font-family:var(--khat-3arid);line-height:1.4}
 }
 .dash-tanbih.zahar{opacity:1;transform:none}
 .dash-tanbih.ghalat{background:#A3202F}
+
+/* ---------- صورة الصنف ---------- */
+/* المعاينة ٤:٣ زي كروت صفحة العرض، وحجمها صغير عشان الصف يفضل مقروء */
+.dash-su{
+  grid-column:1/-1;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;
+  padding:.15rem 0 .3rem;
+}
+.dash-su-mu3ayna{
+  width:96px;aspect-ratio:4/3;height:auto;object-fit:cover;
+  border-radius:10px;border:1.5px solid var(--khat);background:var(--wara2);
+}
+.dash-su-bla{
+  width:96px;aspect-ratio:4/3;display:grid;place-items:center;
+  border-radius:10px;border:1.5px dashed var(--khat);background:var(--wara2);
+  font-size:.68rem;font-weight:800;color:var(--ink-khamid);
+}
+.dash-su-zar,.dash-su-shil{
+  min-height:var(--lams);padding:0 .8rem;border-radius:999px;font:inherit;
+  font-size:.8rem;font-weight:800;cursor:pointer;
+}
+.dash-su-zar{background:var(--dam);color:#FFF3DA;border:0}
+.dash-su-zar[disabled]{opacity:.6;cursor:progress}
+.dash-su-shil{background:#FFF2F3;color:#A3202F;border:1.5px solid #E7C3C7}
+.dash-su-rabt{
+  flex:1;min-width:180px;min-height:var(--lams);padding:0 .6rem;border-radius:10px;
+  border:1.5px solid var(--khat);background:#fff;font:inherit;font-size:.82rem;
+}
