@@ -255,19 +255,10 @@ async function rgou3() {
 function haddithMo3ayna() {
   // إعادة تحميل الـiframe بتقرا /api/menu من جديد
   makan.mo3ayna.src = `/?t=${Date.now()}`;
+  se33arMo3ayna();
   // الفريم بيعمل سكرول لنفسه على قسم المنيو؛ لو حطينا # في اللينك المتصفح بيزحلق الصفحة الأم كلها
-  makan.mo3ayna.addEventListener("load", () => {
-    // المنيو بيتجاب من الـ API بعد التحميل، فبنحاول كذا مرة لحد ما القسم يظهر
-    [0, 300, 800, 1500, 2500].forEach((ms) =>
-      setTimeout(() => {
-        try {
-          const w = makan.mo3ayna.contentWindow;
-          const q = w && w.document.getElementById("menyu");
-          if (q) w.scrollTo({ top: q.getBoundingClientRect().top + w.scrollY, behavior: "smooth" });
-        } catch { /* فريم من أصل تاني: نسيبها */ }
-      }, ms)
-    );
-  });
+  makan.mo3ayna.addEventListener("load", se33arMo3ayna);
+  se33arMo3ayna(); // الفريم ممكن يكون خلص تحميل قبل ما نعلّق المستمع
 }
 
 /* ---------- الدخول ---------- */
@@ -326,6 +317,20 @@ window.addEventListener("beforeunload", (e) => {
 });
 
 /* ---------- البداية ---------- */
+
+// المعاينة تنزل على قسم المنيو جوه الفريم، من غير # في اللينك (الـ # بيزحلق الصفحة الأم)
+function se33arMo3ayna() {
+  // المنيو بيتجاب من الـ API بعد التحميل، فبنحاول كذا مرة لحد ما القسم يظهر
+  [0, 400, 900, 1600, 2600].forEach((ms) =>
+    setTimeout(() => {
+      try {
+        const w = makan.mo3ayna.contentWindow;
+        const q = w && w.document.getElementById("menyu");
+        if (q) w.scrollTo({ top: q.getBoundingClientRect().top + w.scrollY, behavior: "smooth" });
+      } catch { /* فريم من أصل تاني: نسيبها */ }
+    }, ms)
+  );
+}
 
 async function bud() {
   // من غير كده المتصفح بيرجع لمكان السكرول القديم، وده بيلخبط أول نظرة على اللوحة
