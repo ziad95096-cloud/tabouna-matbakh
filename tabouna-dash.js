@@ -254,11 +254,15 @@ async function rgou3() {
 
 function haddithMo3ayna() {
   // إعادة تحميل الـiframe بتقرا /api/menu من جديد
-  makan.mo3ayna.src = `/?t=${Date.now()}`;
+  makan.mo3ayna.src = `/?t=${Date.now()}#menyu`;
   se33arMo3ayna();
   // الفريم بيعمل سكرول لنفسه على قسم المنيو؛ لو حطينا # في اللينك المتصفح بيزحلق الصفحة الأم كلها
-  makan.mo3ayna.addEventListener("load", se33arMo3ayna);
-  se33arMo3ayna(); // الفريم ممكن يكون خلص تحميل قبل ما نعلّق المستمع
+  makan.mo3ayna.addEventListener("load", () => {
+    if (!se33arMo3ayna.marra) {
+      se33arMo3ayna.marra = true;
+      window.scrollTo(0, 0); // الـ # جوه الفريم بيزحلق الصفحة الأم، فبنرجّعها لأولها مرة واحدة
+    }
+  });
 }
 
 /* ---------- الدخول ---------- */
