@@ -5,12 +5,12 @@
    ========================================================================== */
 
 import { SA3AT, sa3aNas, hala2, delwa2ti, jsonLdSa3at } from "./tabouna-sa3at.js";
-import { ersimMenyu } from "./tabouna-menu.js?v=3";
+import { ersimMenyu } from "./tabouna-menu.js?v=4";
 import { bniSalla, zid } from "./tabouna-salla.js";
 import { bniHagz } from "./tabouna-hagz.js";
 import { bniTanbih, iftahTanbih, NUSUS } from "./tabouna-tanbih.js";
 import { bniIntro, harakatSuwar } from "./tabouna-intro.js";
-import { hamilMenyu, qraMahalli, hifzMahalli, hazem, AKHIR_TAHDITH } from "./tabouna-bayanat.js";
+import { hamilMenyu, qraMahalli, hifzMahalli, hazem, AKHIR_TAHDITH } from "./tabouna-bayanat.js?v=2";
 
 /* ---- ساعات العمل: الجدول + الحالة، من SA3AT ---- */
 

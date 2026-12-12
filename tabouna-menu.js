@@ -4,7 +4,7 @@
    بيحصل في ملف البيانات، والصفحة بتتحدث لوحدها.
    ========================================================================== */
 
-import { ASNAF } from "./tabouna-bayanat.js";
+import { ASNAF } from "./tabouna-bayanat.js?v=2";
 import { se3r } from "./tabouna-3omla.js";
 
 /* الصورة جاية من بيانات المالك، فبنهربها قبل ما نحطها في HTML */
