@@ -1,0 +1,12 @@
+# اللوحة مش للفهرسة، والـAPI ميتخزنش في الكاش
+/dash.html
+  X-Robots-Tag: noindex, nofollow
+
+/assets/*
+  Cache-Control: public, max-age=604800
+
+/*.css
+  Cache-Control: public, max-age=3600
+
+/*.js
+  Cache-Control: public, max-age=3600
