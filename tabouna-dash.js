@@ -254,7 +254,15 @@ async function rgou3() {
 
 function haddithMo3ayna() {
   // إعادة تحميل الـiframe بتقرا /api/menu من جديد
-  makan.mo3ayna.src = `/?t=${Date.now()}#menyu`;
+  makan.mo3ayna.src = `/?t=${Date.now()}`;
+  // الفريم بيعمل سكرول لنفسه على قسم المنيو؛ لو حطينا # في اللينك المتصفح بيزحلق الصفحة الأم كلها
+  makan.mo3ayna.addEventListener("load", () => {
+    try {
+      const w = makan.mo3ayna.contentWindow;
+      const q = w && w.document.getElementById("menyu");
+      if (q) w.scrollTo(0, q.getBoundingClientRect().top + w.scrollY);
+    } catch { /* فريم من أصل تاني: نسيبها */ }
+  });
 }
 
 /* ---------- الدخول ---------- */
