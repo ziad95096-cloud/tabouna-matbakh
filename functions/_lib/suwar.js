@@ -33,6 +33,24 @@ export async function imsahSura(env, id) {
   await env.MENU.delete(miftahSura(id));
 }
 
+/* بيمسح كل صورة مبقاش ليها صنف بيشاور عليها: صنف اتشال، أو صورته اتشالت */
+export async function imsahSuwarZayda(env, asnaf) {
+  if (!env.MENU) return;
+  const mehtaga = new Set();
+  for (const qism of asnaf) {
+    for (const sinf of qism.asnaf || []) {
+      if (sinf.sura && sinf.sura.includes(`id=${sinf.id}`)) mehtaga.add(miftahSura(sinf.id));
+    }
+  }
+  let cursor;
+  do {
+    const safha = await env.MENU.list({ prefix: "sura:", cursor });
+    const zayda = safha.keys.filter((k) => !mehtaga.has(k.name)).map((k) => k.name);
+    await Promise.all(zayda.map((n) => env.MENU.delete(n)));
+    cursor = safha.list_complete ? undefined : safha.cursor;
+  } while (cursor);
+}
+
 /* زرار «رجّع البيانات الأصلية» بيمسح كل الصور، لأن البذرة مفيهاش صور */
 export async function imsahKulSuwar(env) {
   if (!env.MENU) return;

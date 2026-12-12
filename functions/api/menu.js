@@ -5,6 +5,7 @@
 
 import { qraMenyu, hifzMenyu } from "../_lib/khazna.js";
 import { nazifMenyu } from "../_lib/tahqiq.js";
+import { imsahSuwarZayda } from "../_lib/suwar.js";
 import { tahaqqaq } from "../_lib/jalsa.js";
 
 /* القراءة العادية بتتخزن على حافة Cloudflare دقيقة، فزيارة كتير للموقع
@@ -37,6 +38,8 @@ export async function onRequestPost({ request, env }) {
   }
   try {
     const ts = await hifzMenyu(env, natiga.asnaf);
+    // صور الأصناف اللي اتشالت (أو اللي صورتها اتشالت) مش لازم تفضل في KV
+    await imsahSuwarZayda(env, natiga.asnaf);
     return Response.json({ tamam: true, ts }, { headers: RAYA });
   } catch (e) {
     return Response.json({ ghalat: String(e.message || e) }, { status: 500, headers: RAYA });
