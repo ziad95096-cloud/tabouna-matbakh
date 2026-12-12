@@ -108,6 +108,11 @@ h1,h2,h3{margin:0;font-family:var(--khat-3arid);line-height:1.4}
   background:#fff;font:inherit;font-size:.9rem;width:100%;
 }
 .dash-satr input[type=number]{font-variant-numeric:tabular-nums;text-align:center}
+.dash-kh{display:block;min-width:0}
+.dash-kh span{display:none}
+@media (max-width:639px){
+  .dash-kh span{display:block;font-size:.7rem;font-weight:800;color:var(--ink-khamid);margin-bottom:.15rem}
+}
 .dash-hadhf{
   min-width:var(--lams);min-height:var(--lams);border-radius:10px;border:1.5px solid #E7C3C7;
   background:#FFF2F3;color:#A3202F;font-size:1.1rem;font-weight:900;cursor:pointer;

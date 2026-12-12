@@ -68,6 +68,17 @@ async function hamilMenyu() {
 
 /* ---------- رسم المحرر ---------- */
 
+/* على الموبايل الحقول بتتراص تحت بعض، فكل حقل بياخد لافتة صغيرة فوقه.
+   على الديسكتوب اللافتات مستخبية لأن الأعمدة واضحة من مكانها. */
+function khil(hadath, nass) {
+  const lab = document.createElement("label");
+  lab.className = "dash-kh";
+  const span = document.createElement("span");
+  span.textContent = nass;
+  lab.append(span, hadath);
+  return lab;
+}
+
 function ersim() {
   makan.tahrir.replaceChildren();
 
@@ -158,7 +169,7 @@ function ersim() {
         sajjilMutalawith(true);
       });
 
-      satr.append(ism, wasf, se3r, wsm, hadhf);
+      satr.append(khil(ism, "الاسم"), khil(wasf, "الوصف"), khil(se3r, "السعر"), khil(wsm, "الوسم"), hadhf);
       kart.appendChild(satr);
     });
 
