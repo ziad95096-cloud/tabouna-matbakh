@@ -315,6 +315,8 @@ window.addEventListener("beforeunload", (e) => {
 /* ---------- البداية ---------- */
 
 async function bud() {
+  // من غير كده المتصفح بيرجع لمكان السكرول القديم، وده بيلخبط أول نظرة على اللوحة
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
   try {
     const rad = await fetch("/api/hala", { cache: "no-store" });
     const { malik } = await rad.json();

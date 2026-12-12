@@ -86,6 +86,10 @@ h1,h2,h3{margin:0;font-family:var(--khat-3arid);line-height:1.4}
   .dash-jism{grid-template-columns:minmax(0,1fr) minmax(0,.85fr);align-items:start}
   .dash-mo3ayna{position:sticky;top:150px}
 }
+/* على الموبايل المعاينة بتاخد نص الشاشة وتزحلق الصفحة، وفيها زرار «صفحة العرض» بدالها */
+@media (max-width:1079px){
+  .dash-mo3ayna{display:none}
+}
 
 .dash-qism{
   background:var(--krimi);border:1.5px solid var(--khat);border-radius:16px;
