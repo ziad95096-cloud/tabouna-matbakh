@@ -1,0 +1,328 @@
+/* ==========================================================================
+   طابونة البلد — الأساس
+   كل المتغيرات هنا. أي لون أو مسافة أو مقاس لمس بيتغير من مكان واحد.
+   ========================================================================== */
+
+:root{
+  /* الهوية: أصفر الطابونة + دراب أحمر غامق + كريمي */
+  --sufr:#F2B31C;
+  --sufr-fateh:#FFD874;
+  --sufr-ghame2:#C98D06;
+  --dam:#6E1220;
+  --dam-ghame2:#4A0A15;
+  --dam-fateh:#8C1B2C;
+  --krimi:#FFF8EA;
+  --wara2:#F6EAD2;
+  --ink:#2B1518;
+  --ink-khamid:#6B5457;
+  --khat:#E3D2B4;
+
+  /* الخطوط */
+  --khat-3arid:"Aref Ruqaa","Cairo",serif;   /* اسم المطعم والعناوين الكبيرة */
+  --khat-nass:"Cairo","Segoe UI",Tahoma,sans-serif;
+
+  /* المسافات */
+  --m1:.25rem; --m2:.5rem; --m3:.75rem; --m4:1rem;
+  --m5:1.5rem; --m6:2rem; --m7:3rem; --m8:4.5rem;
+
+  /* مقاس اللمس: أي حاجة بتتداس لازم 44px على الأقل */
+  --lams:44px;
+
+  --zawya:14px;
+  --zawya-kbira:26px;
+  --zil:0 10px 30px -12px rgba(74,10,21,.45);
+  --zil-kbir:0 26px 60px -24px rgba(74,10,21,.55);
+  --sur3a:.25s;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+
+body{
+  margin:0;
+  font-family:var(--khat-nass);
+  background:var(--krimi);
+  color:var(--ink);
+  line-height:1.7;
+  font-size:16px;
+  overflow-x:hidden;
+}
+
+/* في RTL الحافة اليمين هي البداية */
+body{text-align:right}
+
+h1,h2,h3,h4{margin:0;font-family:var(--khat-3arid);font-weight:700;line-height:1.35}
+
+p{margin:0 0 var(--m3)}
+
+a{color:inherit;text-decoration:none}
+
+img{max-width:100%;display:block}
+
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+
+:focus-visible{outline:3px solid var(--sufr);outline-offset:3px;border-radius:6px}
+
+/* --- أدوات صغيرة ---------------------------------------------------------- */
+
+.wrap{width:min(1180px,100% - 2.5rem);margin-inline:auto}
+
+.tap{min-height:var(--lams);min-width:var(--lams);display:inline-flex;align-items:center;justify-content:center;gap:var(--m2)}
+
+.zar{
+  font-family:var(--khat-nass);
+  font-weight:700;
+  font-size:1rem;
+  border-radius:999px;
+  padding:0 var(--m5);
+  min-height:var(--lams);
+  transition:transform var(--sur3a),background var(--sur3a),color var(--sur3a),box-shadow var(--sur3a);
+}
+.zar-sufr{background:var(--sufr);color:var(--dam-ghame2);box-shadow:0 8px 20px -10px rgba(242,179,28,.9)}
+.zar-sufr:hover{background:var(--sufr-fateh);transform:translateY(-2px)}
+.zar-dam{background:var(--dam);color:var(--krimi)}
+.zar-dam:hover{background:var(--dam-fateh);transform:translateY(-2px)}
+.zar-khat{border:2px solid currentColor;background:transparent}
+
+.skip{
+  position:absolute;inset-inline-start:-9999px;top:0;z-index:99;
+  background:var(--sufr);color:var(--dam-ghame2);padding:var(--m3) var(--m5);border-radius:0 0 var(--zawya) var(--zawya);
+}
+.skip:focus{inset-inline-start:1rem}
+
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* --- شريط التنبيه: لازم يبان في أول شاشة قبل أي حاجة --------------------- */
+
+.tanbih-sharit{
+  background:var(--dam-ghame2);
+  color:var(--sufr-fateh);
+  font-size:.82rem;
+  font-weight:700;
+  letter-spacing:.2px;
+  padding:.55rem var(--m4);
+  text-align:center;
+  display:flex;align-items:center;justify-content:center;gap:var(--m2);flex-wrap:wrap;
+}
+.tanbih-sharit b{color:#fff}
+.tanbih-sharit span{opacity:.9;font-weight:600}
+
+/* --- الهيدر -------------------------------------------------------------- */
+
+.head{
+  position:sticky;top:0;z-index:40;
+  background:rgba(255,248,234,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--khat);
+}
+.head .wrap{display:flex;align-items:center;gap:var(--m4);min-height:74px}
+
+.brand{display:flex;align-items:center;gap:var(--m3);margin-inline-end:auto}
+.brand img{width:52px;height:52px}
+.brand-txt{display:flex;flex-direction:column;line-height:1.15}
+.brand-txt b{font-family:var(--khat-3arid);font-size:1.45rem;color:var(--dam);font-weight:700}
+.brand-txt i{font-style:normal;font-size:.72rem;color:var(--ink-khamid);letter-spacing:.5px}
+
+.head-nav{display:flex;gap:var(--m2);align-items:center}
+.head-nav a{
+  min-height:var(--lams);display:inline-flex;align-items:center;padding:0 var(--m3);
+  font-weight:700;font-size:.95rem;border-radius:999px;color:var(--ink);
+}
+.head-nav a:hover{background:var(--wara2);color:var(--dam)}
+
+.head-actions{display:flex;align-items:center;gap:var(--m2)}
+
+.salla-zar{
+  position:relative;
+  border:2px solid var(--dam);
+  color:var(--dam);
+  border-radius:999px;
+  padding:0 var(--m4);
+  min-height:var(--lams);
+  font-weight:800;
+  display:inline-flex;align-items:center;gap:var(--m2);
+  background:transparent;
+}
+.salla-zar:hover{background:var(--dam);color:var(--krimi)}
+.salla-3adad{
+  background:var(--dam);color:var(--sufr);border-radius:999px;
+  min-width:22px;height:22px;display:none;align-items:center;justify-content:center;
+  font-size:.78rem;font-weight:900;padding:0 6px;
+}
+.salla-3adad.zahir{display:inline-flex}
+.salla-zar:hover .salla-3adad{background:var(--sufr);color:var(--dam)}
+
+/* --- الهيرو -------------------------------------------------------------- */
+
+.hero{
+  position:relative;
+  background:linear-gradient(160deg,var(--dam-ghame2) 0%,var(--dam) 55%,var(--dam-fateh) 100%);
+  color:var(--krimi);
+  overflow:hidden;
+  padding-block:var(--m8) var(--m7);
+}
+/* نقشة أرابيسك خفيفة من غير صور: نمط SVG مضمّن كـ data URI */
+.hero::before{
+  content:"";position:absolute;inset:0;opacity:.13;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23F2B31C' stroke-width='1.4'%3E%3Cpath d='M60 6 L114 60 L60 114 L6 60 Z'/%3E%3Cpath d='M60 24 L96 60 L60 96 L24 60 Z'/%3E%3Ccircle cx='60' cy='60' r='9'/%3E%3C/g%3E%3C/svg%3E");
+  background-size:120px 120px;
+}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:var(--m7);align-items:center}
+
+.hero-kalma{
+  display:inline-flex;align-items:center;gap:var(--m2);
+  background:rgba(242,179,28,.16);border:1px solid rgba(242,179,28,.45);
+  color:var(--sufr-fateh);border-radius:999px;padding:.35rem .9rem;
+  font-size:.8rem;font-weight:800;margin-bottom:var(--m4);
+}
+.hero h1{
+  font-size:clamp(2.3rem,5.2vw,4rem);
+  color:#fff;margin-bottom:var(--m4);
+}
+.hero h1 em{font-style:normal;color:var(--sufr);display:block}
+.hero-lead{font-size:clamp(1rem,1.6vw,1.18rem);color:#F7E7CF;max-width:38ch;margin-bottom:var(--m5)}
+.hero-actions{display:flex;gap:var(--m3);flex-wrap:wrap;margin-bottom:var(--m5)}
+
+.hero-hala{
+  display:inline-flex;align-items:center;gap:var(--m2);
+  background:rgba(0,0,0,.22);border-radius:999px;padding:.45rem 1rem;font-size:.9rem;font-weight:700;
+}
+.nuqta{width:9px;height:9px;border-radius:50%;background:#7BE38A;box-shadow:0 0 0 4px rgba(123,227,138,.2)}
+.nuqta.maghluq{background:#F08A8A;box-shadow:0 0 0 4px rgba(240,138,138,.18)}
+
+/* صورة الطبق الرئيسية في إطار قوس */
+.hero-suwar{position:relative;display:flex;justify-content:center}
+.qaws{
+  position:relative;width:min(430px,100%);aspect-ratio:4/5;
+  border-radius:50% 50% 18px 18px / 34% 34% 18px 18px;
+  overflow:hidden;border:6px solid var(--sufr);
+  box-shadow:var(--zil-kbir);
+  background:#2b0d13;
+}
+.qaws img{width:100%;height:100%;object-fit:cover}
+/* صور صغيرة في الأركان */
+.rakn{
+  position:absolute;width:118px;height:118px;border-radius:50%;
+  border:4px solid var(--sufr);overflow:hidden;background:#2b0d13;
+  box-shadow:var(--zil);
+}
+.rakn img{width:100%;height:100%;object-fit:cover}
+.rakn-1{inset-inline-start:-6px;bottom:6%}
+.rakn-2{inset-inline-end:-10px;top:4%}
+.rakn figcaption{display:none}
+
+/* --- شريط المزايا -------------------------------------------------------- */
+
+.mazaya{background:var(--wara2);border-bottom:1px solid var(--khat)}
+.mazaya .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--m4);padding-block:var(--m5)}
+.mazya{display:flex;gap:var(--m3);align-items:flex-start}
+.mazya-alam{width:40px;height:40px;flex:none;border-radius:12px;background:var(--dam);color:var(--sufr);display:grid;place-items:center;font-size:1.1rem}
+.mazya b{display:block;font-size:.95rem;color:var(--dam-ghame2)}
+.mazya span{font-size:.82rem;color:var(--ink-khamid);line-height:1.5}
+
+/* --- عناوين الأقسام ------------------------------------------------------ */
+
+.sec{padding-block:var(--m8)}
+.sec-kbira{padding-block:var(--m8)}
+.sec-3onwan{margin-bottom:var(--m6);max-width:60ch}
+.sec-3onwan .satar{display:inline-flex;align-items:center;gap:var(--m2);color:var(--dam);font-weight:900;font-size:.8rem;letter-spacing:.4px;margin-bottom:var(--m2)}
+.sec-3onwan .satar::before{content:"";width:28px;height:3px;background:var(--sufr);border-radius:2px}
+.sec-3onwan h2{font-size:clamp(1.7rem,3.4vw,2.6rem);color:var(--dam-ghame2)}
+.sec-3onwan p{color:var(--ink-khamid);margin-top:var(--m2);margin-bottom:0}
+
+/* --- الحكاية (عن الطابونة) ---------------------------------------------- */
+
+.hikaya{background:var(--krimi)}
+.hikaya .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:var(--m7);align-items:center}
+.hikaya-sur{position:relative}
+.hikaya-sur img{border-radius:var(--zawya-kbira);box-shadow:var(--zil)}
+.hikaya-sur::after{
+  content:"";position:absolute;inset:auto -14px -14px auto;width:58%;height:58%;
+  border:3px solid var(--sufr);border-radius:var(--zawya-kbira);z-index:-1;
+}
+.hikaya-layha{list-style:none;padding:0;margin:var(--m5) 0 0;display:grid;gap:var(--m3)}
+.hikaya-layha li{display:flex;gap:var(--m3);align-items:flex-start;font-size:.98rem}
+.hikaya-layha b{color:var(--dam)}
+
+/* --- ساعات العمل --------------------------------------------------------- */
+
+.sa3at{background:linear-gradient(180deg,var(--dam-ghame2),var(--dam));color:var(--krimi)}
+.sa3at .wrap{display:grid;grid-template-columns:1fr 1fr;gap:var(--m7);align-items:center}
+.sa3at .sec-3onwan h2,.sa3at .sec-3onwan .satar{color:var(--sufr)}
+.sa3at .sec-3onwan p{color:#F2DFC6}
+.sa3at-jadwal{list-style:none;margin:0;padding:0;border-radius:var(--zawya);overflow:hidden;background:rgba(255,255,255,.06);border:1px solid rgba(242,179,28,.3)}
+.sa3at-jadwal li{display:flex;justify-content:space-between;gap:var(--m3);padding:.7rem var(--m4);font-size:.95rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.sa3at-jadwal li:last-child{border-bottom:0}
+.sa3at-jadwal li[data-al-yom="1"]{background:rgba(242,179,28,.18);font-weight:800;color:#fff}
+.sa3at-jadwal .yom{font-weight:700}
+.sa3at-jadwal .sa3a{color:var(--sufr-fateh);font-variant-numeric:tabular-nums;direction:ltr}
+.sa3at-molahza{font-size:.8rem;color:#E8CFB4;margin-top:var(--m3)}
+
+/* --- الفوتر -------------------------------------------------------------- */
+
+.foot{background:#2B0D13;color:#E9D9C4;padding-block:var(--m7) var(--m5);font-size:.92rem}
+.foot .wrap{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:var(--m6)}
+.foot h3{color:var(--sufr);font-size:1.05rem;margin-bottom:var(--m3)}
+.foot a:hover{color:var(--sufr)}
+.foot ul{list-style:none;padding:0;margin:0;display:grid;gap:var(--m2)}
+.foot .brand-txt b{color:var(--sufr)}
+.foot .brand-txt i{color:#B99C8C}
+.foot-note{
+  margin-top:var(--m6);padding-top:var(--m4);border-top:1px solid rgba(255,255,255,.1);
+  display:flex;justify-content:space-between;gap:var(--m4);flex-wrap:wrap;font-size:.8rem;color:#B99C8C;
+}
+
+/* --- الموبايل ------------------------------------------------------------ */
+
+@media (max-width:980px){
+  .hero .wrap{grid-template-columns:1fr;gap:var(--m6)}
+  .hero-suwar{order:-1}
+  .qaws{width:min(330px,86%)}
+  .mazaya .wrap{grid-template-columns:1fr 1fr}
+  .hikaya .wrap,.sa3at .wrap{grid-template-columns:1fr}
+  .head-nav{display:none}
+  .foot .wrap{grid-template-columns:1fr 1fr}
+}
+
+@media (max-width:640px){
+  .wrap{width:min(1180px,100% - 1.6rem)}
+  .head .wrap{min-height:64px;gap:var(--m2)}
+  .brand img{width:44px;height:44px}
+  .brand-txt b{font-size:1.15rem}
+  .brand-txt i{display:none}
+  .head-actions .zar-hero{display:none}
+  .mazaya .wrap{grid-template-columns:1fr;gap:var(--m3)}
+  .rakn{width:86px;height:86px}
+  .foot .wrap{grid-template-columns:1fr}
+  .hero{padding-block:var(--m6) var(--m5)}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+}
+
+/* --- الأيقونات ----------------------------------------------------------- */
+.ikon{width:20px;height:20px;flex:none;display:inline-block;vertical-align:-3px}
+.ikon-kbir{width:44px;height:44px;opacity:.45;margin-bottom:var(--m2);color:var(--dam)}
+
+/* --- تصحيحات اللمس: كل حاجة بتتداس 44px أو أكتر ------------------------- */
+.zar{min-height:calc(var(--lams) + 2px)}
+.foot ul a,.foot ul button{
+  min-height:var(--lams);
+  display:inline-flex;align-items:center;
+}
+.head-nav a{min-height:var(--lams)}
+
+@media (max-width:640px){
+  /* على الموبايل النص بييجي الأول وبعده الصورة: الاسم والوعد أهم من الصورة */
+  .hero-suwar{order:0}
+  .hero .wrap{gap:var(--m5)}
+  .qaws{width:min(290px,78%)}
+  .rakn{width:76px;height:76px}
+  .hero h1{font-size:2.1rem}
+  .hero{padding-block:var(--m5) var(--m4)}
+}
+
+/* التنقّل بيوقف على أول القسم، والهيدر اللازق كان بيغطي العنوان — scroll-margin بيحل ده */
+:target,section[id],div[id="menyu"]{scroll-margin-top:calc(var(--lams) + 22px)}

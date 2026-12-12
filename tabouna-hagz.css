@@ -1,0 +1,78 @@
+/* ==========================================================================
+   طابونة البلد — الحجز
+   القرار: ٣ خطوات واضحة (اليوم/العدد → الوقت → البيانات) بدل فورم طويل واحد.
+   كل خطوة بتتحقق من نفسها قبل ما تسمح بالانتقال للي بعدها.
+   ========================================================================== */
+
+.hagz{background:var(--wara2);border-top:1px solid var(--khat)}
+.hagz .wrap{display:grid;grid-template-columns:1fr 1fr;gap:var(--m7);align-items:start}
+
+.hagz-card{
+  background:#fff;border:1px solid var(--khat);border-radius:var(--zawya-kbira);
+  box-shadow:var(--zil);padding:var(--m5);
+}
+
+/* مؤشر الخطوات */
+.khatawat{display:flex;align-items:center;gap:var(--m2);margin-bottom:var(--m5);list-style:none;padding:0}
+.khatwa{display:flex;align-items:center;gap:var(--m2);font-size:.82rem;font-weight:800;color:var(--ink-khamid)}
+.khatwa .raqm{
+  width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  background:var(--wara2);color:var(--ink-khamid);font-size:.85rem;border:1.5px solid var(--khat);
+}
+.khatwa.zahir .raqm{background:var(--sufr);color:var(--dam-ghame2);border-color:var(--sufr)}
+.khatwa.khallas .raqm{background:#2F7D4F;color:#fff;border-color:#2F7D4F}
+.khatwa.khallas{color:#2F7D4F}
+.khatwa-khat{flex:1;height:2px;background:var(--khat);border-radius:2px}
+
+.step{display:none}
+.step.zahir{display:block;animation:zuhur .25s ease}
+@keyframes zuhur{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.step h3{font-size:1.2rem;color:var(--dam-ghame2);margin-bottom:var(--m1)}
+.step .sharh{font-size:.85rem;color:var(--ink-khamid);margin-bottom:var(--m4)}
+
+/* شرائح الاختيار */
+.ikhter{display:grid;gap:var(--m2)}
+.ikhter-ayyam{grid-template-columns:repeat(auto-fill,minmax(92px,1fr))}
+.ikhter-adad{grid-template-columns:repeat(auto-fill,minmax(64px,1fr))}
+.ikhter-aw2at{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));max-height:230px;overflow-y:auto;padding-inline-end:4px}
+
+.sherha{
+  min-height:var(--lams);
+  border:1.5px solid var(--khat);border-radius:12px;background:#fff;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+  font-weight:800;font-size:.9rem;color:var(--ink);padding:.4rem .3rem;
+  transition:border-color var(--sur3a),background var(--sur3a),color var(--sur3a);
+}
+.sherha small{font-weight:600;font-size:.72rem;color:var(--ink-khamid)}
+.sherha:hover{border-color:var(--sufr);background:var(--krimi)}
+.sherha[aria-pressed="true"]{background:var(--dam);color:var(--sufr);border-color:var(--dam)}
+.sherha[aria-pressed="true"] small{color:var(--sufr-fateh)}
+
+.step-azrar{display:flex;gap:var(--m3);margin-top:var(--m5)}
+.step-azrar .zar{flex:1}
+.zar-rig3{background:transparent;border:2px solid var(--khat);color:var(--ink)}
+.zar-rig3:hover{background:var(--wara2)}
+
+/* حقول البيانات */
+.hql{display:grid;gap:.3rem;margin-bottom:var(--m3)}
+.hql label{font-size:.85rem;font-weight:800;color:var(--dam-ghame2)}
+.hql input{
+  min-height:48px;border:1.5px solid var(--khat);border-radius:12px;padding:0 var(--m3);
+  font:inherit;background:#fff;color:var(--ink);width:100%;
+}
+.hql input:focus{border-color:var(--sufr);outline:3px solid rgba(242,179,28,.3);outline-offset:0}
+.hql .ghalat{font-size:.78rem;color:#A3202F;font-weight:700;min-height:1em}
+.hql.fih-ghalat input{border-color:#C0392B;background:#FFF5F5}
+
+.khulasa{
+  background:var(--krimi);border:1px dashed var(--sufr);border-radius:12px;
+  padding:var(--m3);font-size:.85rem;color:var(--ink-khamid);margin-top:var(--m4);
+}
+.khulasa b{color:var(--dam)}
+
+.hagz-molahaża{font-size:.78rem;color:var(--ink-khamid);margin-top:var(--m4);line-height:1.6}
+
+@media (max-width:980px){
+  .hagz .wrap{grid-template-columns:1fr}
+}

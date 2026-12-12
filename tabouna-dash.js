@@ -1,0 +1,322 @@
+/* ==========================================================================
+   لوحة صاحب المطعم — التشغيل
+   القرار: الصفحة دي مالهاش أي بيانات محلية دائمة. كل حاجة بتتحفظ على
+   السيرفر (KV) وبترجع منه، عشان المعاينة على جهاز تاني تبقى نفس الحاجة.
+   الشغل هنا تلات حاجات: دخول، تحرير في الذاكرة، وحفظ لما المالك يقرر.
+   ========================================================================== */
+
+const el = (s) => document.querySelector(s);
+const makan = {
+  dukhul: el("[data-dukhul]"),
+  formDukhul: el("[data-form-dukhul]"),
+  ghalatDukhul: el("[data-ghalat-dukhul]"),
+  muharrir: el("[data-muharrir]"),
+  tahrir: el("[data-tahrir]"),
+  halaNass: el("[data-hala-nass]"),
+  akhbar: el("[data-akhbar]"),
+  sharit: el(".dash-sharit"),
+  hifz: el("[data-hifz]"),
+  rgou3: el("[data-rgou3]"),
+  khurug: el("[data-khurug]"),
+  mo3ayna: el("[data-mo3ayna]"),
+  haddithMo3ayna: el("[data-haddith-mo3ayna]"),
+  tost: el("[data-tost]"),
+};
+
+let hala = { asnaf: [] };
+let akherTs = "";
+let mutalawith = false;
+
+/* ---------- رسايل صغيرة ---------- */
+
+let tostTimer = 0;
+function tost(nass, ghalat = false) {
+  makan.tost.textContent = nass;
+  makan.tost.classList.toggle("ghalat", ghalat);
+  makan.tost.classList.add("zahar");
+  clearTimeout(tostTimer);
+  tostTimer = setTimeout(() => makan.tost.classList.remove("zahar"), 2600);
+}
+
+function sajjilMutalawith(flag) {
+  mutalawith = flag;
+  makan.sharit.dataset.mutalawith = flag ? "1" : "0";
+  makan.halaNass.textContent = flag ? "فيه تعديلات مش محفوظة" : "كله محفوظ";
+}
+
+function warriWa2t(ts) {
+  if (!ts || ts === "bidaya") {
+    makan.akhbar.textContent = "آخر تحديث: البيانات الأصلية";
+    return;
+  }
+  const d = new Date(ts);
+  makan.akhbar.textContent = "آخر تحديث: " + d.toLocaleString("ar-EG", { dateStyle: "short", timeStyle: "short" });
+}
+
+/* ---------- قراءة المنيو ---------- */
+
+async function hamilMenyu() {
+  const rad = await fetch("/api/menu", { cache: "no-store" });
+  if (!rad.ok) throw new Error("المنيو مش راضي يتحمل");
+  const bayan = await rad.json();
+  hala.asnaf = bayan.asnaf || [];
+  akherTs = bayan.ts || "";
+  ersim();
+  warriWa2t(akherTs);
+  sajjilMutalawith(false);
+}
+
+/* ---------- رسم المحرر ---------- */
+
+function ersim() {
+  makan.tahrir.replaceChildren();
+
+  hala.asnaf.forEach((qism, iQism) => {
+    const kart = document.createElement("section");
+    kart.className = "dash-qism";
+
+    const ras = document.createElement("div");
+    ras.className = "dash-qism-ras";
+
+    const ismQism = document.createElement("input");
+    ismQism.className = "qism-ism";
+    ismQism.value = qism.ism || "";
+    ismQism.setAttribute("aria-label", "اسم القسم");
+    ismQism.addEventListener("input", () => {
+      qism.ism = ismQism.value;
+      sajjilMutalawith(true);
+    });
+
+    const hadhfQism = document.createElement("button");
+    hadhfQism.type = "button";
+    hadhfQism.className = "dash-hadhf";
+    hadhfQism.textContent = "✕";
+    hadhfQism.title = "احذف القسم";
+    hadhfQism.setAttribute("aria-label", `احذف قسم ${qism.ism}`);
+    hadhfQism.addEventListener("click", () => {
+      if (!confirm(`تحذف قسم «${qism.ism}» وكل أصنافه؟`)) return;
+      hala.asnaf.splice(iQism, 1);
+      ersim();
+      sajjilMutalawith(true);
+    });
+
+    ras.append(ismQism, hadhfQism);
+    kart.appendChild(ras);
+
+    (qism.asnaf || []).forEach((sinf, iSinf) => {
+      const satr = document.createElement("div");
+      satr.className = "dash-satr";
+
+      const ism = document.createElement("input");
+      ism.value = sinf.ism || "";
+      ism.placeholder = "اسم الصنف";
+      ism.setAttribute("aria-label", "اسم الصنف");
+      ism.addEventListener("input", () => {
+        sinf.ism = ism.value;
+        sajjilMutalawith(true);
+      });
+
+      const wasf = document.createElement("input");
+      wasf.value = sinf.wasf || "";
+      wasf.placeholder = "الوصف (اختياري)";
+      wasf.setAttribute("aria-label", "وصف الصنف");
+      wasf.addEventListener("input", () => {
+        sinf.wasf = wasf.value;
+        sajjilMutalawith(true);
+      });
+
+      const se3r = document.createElement("input");
+      se3r.type = "number";
+      se3r.min = "0";
+      se3r.step = "1";
+      se3r.value = String(sinf.se3r ?? 0);
+      se3r.setAttribute("aria-label", "السعر بالجنيه");
+      se3r.addEventListener("input", () => {
+        sinf.se3r = Number(se3r.value);
+        sajjilMutalawith(true);
+      });
+
+      const wsm = document.createElement("input");
+      wsm.value = sinf.wsm || "";
+      wsm.placeholder = "وسم";
+      wsm.setAttribute("aria-label", "وسم الصنف (اختياري)");
+      wsm.addEventListener("input", () => {
+        if (wsm.value.trim()) sinf.wsm = wsm.value;
+        else delete sinf.wsm;
+        sajjilMutalawith(true);
+      });
+
+      const hadhf = document.createElement("button");
+      hadhf.type = "button";
+      hadhf.className = "dash-hadhf";
+      hadhf.textContent = "✕";
+      hadhf.title = "احذف الصنف";
+      hadhf.setAttribute("aria-label", `احذف ${sinf.ism}`);
+      hadhf.addEventListener("click", () => {
+        qism.asnaf.splice(iSinf, 1);
+        ersim();
+        sajjilMutalawith(true);
+      });
+
+      satr.append(ism, wasf, se3r, wsm, hadhf);
+      kart.appendChild(satr);
+    });
+
+    const zid = document.createElement("button");
+    zid.type = "button";
+    zid.className = "zar zar-khamid dash-zid-sinf";
+    zid.textContent = "أضف صنف للقسم ده";
+    zid.addEventListener("click", () => {
+      qism.asnaf = qism.asnaf || [];
+      qism.asnaf.push({ id: `sinf-${Date.now().toString(36)}`, ism: "", wasf: "", se3r: 0 });
+      ersim();
+      sajjilMutalawith(true);
+      const inputs = makan.tahrir.querySelectorAll(".dash-qism")[iQism]?.querySelectorAll(".dash-satr input");
+      inputs?.[inputs.length - 5]?.focus();
+    });
+
+    kart.appendChild(zid);
+    makan.tahrir.appendChild(kart);
+  });
+
+  const zidQism = document.createElement("button");
+  zidQism.type = "button";
+  zidQism.className = "zar zar-sufr";
+  zidQism.textContent = "أضف قسم جديد";
+  zidQism.addEventListener("click", () => {
+    hala.asnaf.push({ id: `qism-${Date.now().toString(36)}`, ism: "قسم جديد", en: "", wasf: "", asnaf: [] });
+    ersim();
+    sajjilMutalawith(true);
+  });
+  makan.tahrir.appendChild(zidQism);
+}
+
+/* ---------- الحفظ ---------- */
+
+async function hifz() {
+  makan.hifz.disabled = true;
+  makan.hifz.textContent = "بيحفظ…";
+  try {
+    const rad = await fetch("/api/menu", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ asnaf: hala.asnaf }),
+    });
+    const natiga = await rad.json().catch(() => ({}));
+    if (rad.status === 401) {
+      tost("الجلسة خلصت. سجّل دخول تاني.", true);
+      wrriDukhul();
+      return;
+    }
+    if (!rad.ok) throw new Error(natiga.ghalat || "الحفظ فشل");
+    akherTs = natiga.ts || akherTs;
+    // بنقرا اللي اتخزن فعلًا، عشان الشاشة تعرض نفس اللي السيرفر قبله
+    await hamilMenyu();
+    haddithMo3ayna();
+    tost("اتحفظ ✓ صفحة العرض اتحدثت");
+  } catch (e) {
+    tost(String(e.message || e), true);
+  } finally {
+    makan.hifz.disabled = false;
+    makan.hifz.textContent = "حفظ التعديلات";
+  }
+}
+
+async function rgou3() {
+  if (!confirm("هيرجع كل صنف وسعر لحالتهم الأصلية، وكل تعديل هيتشال. متأكد؟")) return;
+  try {
+    const rad = await fetch("/api/reset", { method: "POST" });
+    const natiga = await rad.json().catch(() => ({}));
+    if (rad.status === 401) {
+      tost("الجلسة خلصت. سجّل دخول تاني.", true);
+      wrriDukhul();
+      return;
+    }
+    if (!rad.ok) throw new Error(natiga.ghalat || "الرجوع فشل");
+    await hamilMenyu();
+    haddithMo3ayna();
+    tost("رجعت البيانات الأصلية");
+  } catch (e) {
+    tost(String(e.message || e), true);
+  }
+}
+
+function haddithMo3ayna() {
+  // إعادة تحميل الـiframe بتقرا /api/menu من جديد
+  makan.mo3ayna.src = `/?t=${Date.now()}#menyu`;
+}
+
+/* ---------- الدخول ---------- */
+
+function wrriMuharrir() {
+  makan.dukhul.hidden = true;
+  makan.muharrir.hidden = false;
+  makan.khurug.hidden = false;
+}
+
+function wrriDukhul() {
+  makan.muharrir.hidden = true;
+  makan.dukhul.hidden = false;
+  makan.khurug.hidden = true;
+  mutalawith = false;
+  makan.formDukhul.querySelector("input").focus();
+}
+
+makan.formDukhul.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  makan.ghalatDukhul.textContent = "";
+  const sirr = makan.formDukhul.querySelector("input").value;
+  const zorar = makan.formDukhul.querySelector("button");
+  zorar.disabled = true;
+  try {
+    const rad = await fetch("/api/dukhul", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ sirr }),
+    });
+    const natiga = await rad.json().catch(() => ({}));
+    if (!rad.ok) throw new Error(natiga.ghalat || "الدخول فشل");
+    makan.formDukhul.querySelector("input").value = "";
+    wrriMuharrir();
+    await hamilMenyu();
+  } catch (err) {
+    makan.ghalatDukhul.textContent = String(err.message || err);
+  } finally {
+    zorar.disabled = false;
+  }
+});
+
+makan.khurug.addEventListener("click", async () => {
+  await fetch("/api/khurug", { method: "POST" });
+  wrriDukhul();
+});
+
+makan.hifz.addEventListener("click", hifz);
+makan.rgou3.addEventListener("click", rgou3);
+makan.haddithMo3ayna.addEventListener("click", haddithMo3ayna);
+
+window.addEventListener("beforeunload", (e) => {
+  if (!mutalawith) return;
+  e.preventDefault();
+  e.returnValue = "";
+});
+
+/* ---------- البداية ---------- */
+
+async function bud() {
+  try {
+    const rad = await fetch("/api/hala", { cache: "no-store" });
+    const { malik } = await rad.json();
+    if (malik) {
+      wrriMuharrir();
+      await hamilMenyu();
+    } else {
+      wrriDukhul();
+    }
+  } catch {
+    wrriDukhul();
+    makan.ghalatDukhul.textContent = "مش قادر أوصل للسيرفر. جرّب تحديث الصفحة.";
+  }
+}
+
+bud();

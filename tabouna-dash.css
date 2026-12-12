@@ -1,0 +1,143 @@
+/* ==========================================================================
+   لوحة صاحب المطعم — التنسيق
+   القرار: نفس هوية الموقع (دراب + أصفر + كريمي) عشان الداشبورد تبان جزء من
+   نفس المنتج، بس أبسط: كروت، حقول واضحة، وشريط حفظ لازق فوق.
+   كل زرار وكل حقل لمسه 44px على الأقل.
+   ========================================================================== */
+
+:root{
+  --sufr:#F2B31C; --sufr-fateh:#FFD874; --sufr-ghame2:#C98D06;
+  --dam:#6E1220; --dam-ghame2:#4A0A15;
+  --krimi:#FFF8EA; --wara2:#F6EAD2; --ink:#2B1518; --ink-khamid:#6B5457; --khat:#E3D2B4;
+  --khat-3arid:"Aref Ruqaa","Cairo",serif;
+  --khat-nass:"Cairo","Segoe UI",Tahoma,sans-serif;
+  --lams:44px; --zawya:14px; --zil:0 10px 30px -14px rgba(74,10,21,.4);
+}
+*,*::before,*::after{box-sizing:border-box}
+/* hidden لازم تكسب على أي display في الكلاسات، وإلا العنصر يفضل ظاهر */
+[hidden]{display:none !important}
+body{
+  margin:0;font-family:var(--khat-nass);background:var(--wara2);color:var(--ink);
+  -webkit-text-size-adjust:100%;
+}
+h1,h2,h3{margin:0;font-family:var(--khat-3arid);line-height:1.4}
+
+/* ---------- الراس ---------- */
+.dash-ras{
+  display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;
+  padding:.75rem 1rem;background:var(--krimi);border-bottom:3px solid var(--sufr);
+  position:sticky;top:0;z-index:20;
+}
+.dash-3alam svg{width:52px;height:auto;display:block}
+.dash-3onwan{flex:1;min-width:180px}
+.dash-3onwan h1{font-size:1.3rem;color:var(--dam)}
+.dash-3onwan p{margin:.1rem 0 0;font-size:.8rem;color:var(--ink-khamid)}
+.wsm-namuzag{color:var(--dam);font-weight:800}
+.dash-rubat{display:flex;gap:.5rem}
+
+/* ---------- أزرار ---------- */
+.zar{
+  display:inline-flex;align-items:center;justify-content:center;
+  min-height:var(--lams);padding:0 1rem;border-radius:999px;border:0;
+  font:inherit;font-weight:800;cursor:pointer;text-decoration:none;
+  transition:transform .15s ease,filter .15s ease;
+}
+.zar:active{transform:translateY(1px)}
+.zar-dam{background:var(--dam);color:#FFF3DA}
+.zar-sufr{background:var(--sufr);color:var(--dam-ghame2)}
+.zar-khamid{background:transparent;color:var(--dam);border:1.5px solid var(--khat)}
+.zar[disabled]{opacity:.5;cursor:not-allowed}
+
+/* ---------- الدخول ---------- */
+.dash-makan{max-width:1400px;margin:0 auto;padding:1rem}
+.dash-dukhul{display:grid;place-items:center;min-height:60vh}
+.dash-kart{
+  width:min(420px,100%);background:var(--krimi);border-radius:22px;
+  padding:1.5rem;box-shadow:var(--zil);border-top:5px solid var(--sufr);
+}
+.dash-kart h2{font-size:1.4rem;color:var(--dam)}
+.dash-kart p{margin:.4rem 0 1rem;font-size:.9rem;color:var(--ink-khamid)}
+.dash-hagl{display:block;margin-bottom:1rem}
+.dash-hagl span{display:block;font-size:.85rem;font-weight:800;margin-bottom:.35rem}
+.dash-hagl input{
+  width:100%;min-height:var(--lams);padding:0 .8rem;border-radius:12px;
+  border:1.5px solid var(--khat);background:#fff;font:inherit;
+}
+.dash-kart .zar{width:100%}
+.dash-ghalat{margin:.8rem 0 0;min-height:1.2rem;color:#A3202F;font-weight:800;font-size:.85rem}
+
+/* ---------- شريط الحفظ ---------- */
+.dash-sharit{
+  display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;justify-content:space-between;
+  background:var(--krimi);border:1.5px solid var(--khat);border-radius:16px;
+  padding:.6rem .8rem;margin-bottom:1rem;position:sticky;top:76px;z-index:15;
+  box-shadow:var(--zil);
+}
+.dash-sharit-nass{display:flex;flex-direction:column;gap:.1rem;font-size:.85rem}
+.dash-sharit-nass strong{color:var(--dam)}
+.dash-sharit-nass span{color:var(--ink-khamid);font-size:.78rem}
+.dash-3arida{max-width:46ch}
+.dash-sharit-azrar{display:flex;gap:.5rem;flex-wrap:wrap}
+.dash-sharit[data-mutalawith="1"]{border-color:var(--sufr-ghame2);background:#FFFDF5}
+
+/* ---------- الجسم: محرر + معاينة ---------- */
+.dash-jism{display:grid;gap:1rem;grid-template-columns:1fr}
+@media (min-width:1080px){
+  .dash-jism{grid-template-columns:minmax(0,1fr) minmax(0,.85fr);align-items:start}
+  .dash-mo3ayna{position:sticky;top:150px}
+}
+
+.dash-qism{
+  background:var(--krimi);border:1.5px solid var(--khat);border-radius:16px;
+  padding:.9rem;margin-bottom:1rem;
+}
+.dash-qism-ras{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;margin-bottom:.6rem}
+.dash-qism-ras input.qism-ism{
+  flex:1;min-width:150px;min-height:var(--lams);padding:0 .7rem;border-radius:12px;
+  border:1.5px solid var(--khat);background:#fff;font:inherit;font-weight:800;color:var(--dam);
+}
+.dash-satr{
+  display:grid;gap:.4rem;padding:.55rem 0;border-top:1px dotted var(--khat);
+  grid-template-columns:1fr;
+}
+@media (min-width:640px){
+  .dash-satr{grid-template-columns:minmax(0,1.2fr) minmax(0,1.4fr) 96px minmax(0,.7fr) 44px}
+}
+.dash-satr input{
+  min-height:var(--lams);padding:0 .6rem;border-radius:10px;border:1.5px solid var(--khat);
+  background:#fff;font:inherit;font-size:.9rem;width:100%;
+}
+.dash-satr input[type=number]{font-variant-numeric:tabular-nums;text-align:center}
+.dash-hadhf{
+  min-width:var(--lams);min-height:var(--lams);border-radius:10px;border:1.5px solid #E7C3C7;
+  background:#FFF2F3;color:#A3202F;font-size:1.1rem;font-weight:900;cursor:pointer;
+}
+.dash-hadhf:hover{background:#FBE3E5}
+.dash-zid-sinf{width:100%;margin-top:.5rem}
+
+/* ---------- المعاينة ---------- */
+.dash-mo3ayna{
+  background:var(--krimi);border:1.5px solid var(--khat);border-radius:16px;overflow:hidden;
+}
+.dash-mo3ayna-ras{
+  display:flex;justify-content:space-between;align-items:center;gap:.5rem;
+  padding:.5rem .7rem;font-size:.82rem;font-weight:800;color:var(--dam);
+  border-bottom:1px solid var(--khat);
+}
+.dash-tahdith{
+  min-height:36px;padding:0 .7rem;border-radius:999px;border:1.5px solid var(--khat);
+  background:#fff;font:inherit;font-size:.78rem;font-weight:800;color:var(--dam);cursor:pointer;
+}
+.dash-mo3ayna iframe{
+  display:block;width:100%;height:min(72vh,760px);border:0;background:#fff;
+}
+
+/* ---------- التوست ---------- */
+.dash-tanbih{
+  position:fixed;inset-inline:0;bottom:1rem;margin:auto;width:max-content;max-width:90vw;
+  padding:.7rem 1.1rem;border-radius:999px;background:var(--dam);color:#FFF3DA;
+  font-weight:800;font-size:.9rem;opacity:0;transform:translateY(12px);
+  transition:opacity .2s,transform .2s;pointer-events:none;z-index:40;
+}
+.dash-tanbih.zahar{opacity:1;transform:none}
+.dash-tanbih.ghalat{background:#A3202F}

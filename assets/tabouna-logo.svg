@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-label="شعار طابونة البلد">
+  <!-- لوجو دائري: قبة طابونة + بخار، من غير أي خط خارجي عشان يبان في أي مقاس -->
+  <circle cx="48" cy="48" r="46" fill="#6E1220"/>
+  <circle cx="48" cy="48" r="42" fill="none" stroke="#F2B31C" stroke-width="2.2"/>
+  <circle cx="48" cy="48" r="38" fill="none" stroke="#F2B31C" stroke-width="0.9" stroke-dasharray="2 4" opacity=".55"/>
+
+  <!-- القبة -->
+  <path d="M26 64c0-14 9-26 22-26s22 12 22 26z" fill="#F2B31C"/>
+  <!-- فتحة الطابونة -->
+  <path d="M39 64c0-8 4-14 9-14s9 6 9 14z" fill="#6E1220"/>
+  <!-- قاعدة -->
+  <rect x="22" y="64" width="52" height="5" rx="2.5" fill="#F2B31C"/>
+  <rect x="28" y="72" width="40" height="3" rx="1.5" fill="#C98D06"/>
+
+  <!-- بخار -->
+  <g fill="none" stroke="#FFD874" stroke-width="2.4" stroke-linecap="round" opacity=".9">
+    <path d="M40 30c-3-4 3-7 0-11"/>
+    <path d="M48 27c-3-4 3-8 0-12"/>
+    <path d="M56 30c-3-4 3-7 0-11"/>
+  </g>
+</svg>

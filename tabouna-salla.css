@@ -1,0 +1,97 @@
+/* ==========================================================================
+   طابونة البلد — السلة
+   القرار: على الموبايل شريط سفلي صغير (توتال + زرار)، وعلى الديسكتوب درج جانبي.
+   السلة نفسها في localStorage عشان تفضل لو الصفحة اتعملها ريفريش.
+   ========================================================================== */
+
+/* --- الدرج --------------------------------------------------------------- */
+
+.salla-sitar{
+  position:fixed;inset:0;background:rgba(43,13,19,.55);
+  opacity:0;pointer-events:none;transition:opacity var(--sur3a);z-index:60;
+}
+.salla-sitar.fath{opacity:1;pointer-events:auto}
+
+.salla-durj{
+  position:fixed;top:0;bottom:0;inset-inline-start:0;width:min(420px,92vw);
+  background:var(--krimi);
+  z-index:61;
+  display:flex;flex-direction:column;
+  transform:translateX(-104%);
+  transition:transform .32s cubic-bezier(.2,.8,.2,1);
+  box-shadow:0 0 60px rgba(0,0,0,.35);
+}
+[dir="rtl"] .salla-durj{transform:translateX(104%)}
+.salla-durj.fath{transform:translateX(0) !important}
+
+.salla-ras{
+  display:flex;align-items:center;justify-content:space-between;gap:var(--m3);
+  padding:var(--m4) var(--m4);
+  border-bottom:1px solid var(--khat);
+  background:var(--dam);color:var(--krimi);
+}
+.salla-ras h2{font-size:1.25rem;color:var(--sufr)}
+.salla-ghalaq{
+  width:var(--lams);height:var(--lams);border-radius:50%;
+  background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;font-size:1.2rem;
+}
+.salla-ghalaq:hover{background:rgba(255,255,255,.22)}
+
+.salla-lista{flex:1;overflow-y:auto;padding:var(--m3) var(--m4)}
+.salla-fadi{text-align:center;color:var(--ink-khamid);padding-block:var(--m7);font-size:.95rem}
+.salla-fadi .alam{font-size:2.4rem;display:block;margin-bottom:var(--m3);opacity:.5}
+
+.salla-satr{
+  display:grid;grid-template-columns:1fr auto;gap:var(--m2) var(--m3);
+  padding-block:var(--m3);border-bottom:1px dotted var(--khat);
+}
+.salla-satr b{font-size:.98rem}
+.salla-satr .se3r{font-size:.85rem;color:var(--ink-khamid)}
+.salla-kamm{
+  display:flex;align-items:center;gap:2px;
+  border:1.5px solid var(--khat);border-radius:999px;background:#fff;
+  padding:2px;
+}
+.salla-kamm button{
+  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  font-size:1.1rem;font-weight:800;color:var(--dam);
+}
+/* 44px بالمسطرة مش بالهامش: القياس الحي بياخد صندوق الزرار نفسه، فالهامش مش بيمنع الشكوى */
+.salla-kamm button:hover{background:var(--wara2)}
+.salla-kamm span{min-width:26px;text-align:center;font-weight:900;font-variant-numeric:tabular-nums}
+.salla-satr .total{font-weight:900;color:var(--dam);font-variant-numeric:tabular-nums;align-self:center}
+
+.salla-sefr{
+  color:#A3202F;font-size:.8rem;font-weight:800;
+  min-height:var(--lams);display:inline-flex;align-items:center;
+}
+.salla-sefr:hover{text-decoration:underline}
+
+.salla-ri3{flex:none;border-top:1px solid var(--khat);padding:var(--m4);background:#fff}
+.salla-jam3{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:var(--m3)}
+.salla-jam3 span{color:var(--ink-khamid);font-size:.9rem}
+.salla-jam3 b{font-size:1.45rem;color:var(--dam);font-variant-numeric:tabular-nums}
+.salla-tanbih{font-size:.76rem;color:var(--ink-khamid);margin:var(--m2) 0 0;line-height:1.5}
+.salla-ri3 .zar{width:100%}
+
+/* --- الشريط السفلي على الموبايل ------------------------------------------ */
+
+.salla-sharit{
+  position:fixed;inset-inline:0;bottom:0;z-index:50;
+  display:none;
+  align-items:center;gap:var(--m3);
+  background:var(--dam-ghame2);color:var(--krimi);
+  padding:.6rem var(--m4) calc(.6rem + env(safe-area-inset-bottom));
+  box-shadow:0 -10px 30px rgba(43,13,19,.3);
+  transform:translateY(110%);
+  transition:transform var(--sur3a);
+}
+.salla-sharit.zahir{transform:translateY(0)}
+.salla-sharit .kamm{font-size:.82rem;opacity:.85}
+.salla-sharit .total{font-weight:900;color:var(--sufr);font-size:1.1rem;margin-inline-start:auto}
+.salla-sharit .zar{min-height:var(--lams)}
+
+@media (max-width:820px){
+  .salla-sharit{display:flex}
+  body.fih-salla{padding-bottom:78px}
+}

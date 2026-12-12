@@ -1,0 +1,36 @@
+/* ==========================================================================
+   طابونة البلد — نافذة التنبيه
+   القرار: أي فعل بيوحي بطلب حقيقي (اطلب، احجز، اتصل) بيفتح نفس النافذة
+   اللي بتقول إن دي صفحة نموذج. النافذة دي هي الضمانة إن مفيش رقم حقيقي
+   بيتبعت ولا وهم إن فيه مطعم شغال ورا الصفحة.
+   ========================================================================== */
+
+.tanbih-sitar{
+  position:fixed;inset:0;background:rgba(43,13,19,.6);z-index:80;
+  display:grid;place-items:center;padding:var(--m4);
+  opacity:0;pointer-events:none;transition:opacity .2s;
+}
+.tanbih-sitar.fath{opacity:1;pointer-events:auto}
+
+.tanbih-sanduq{
+  background:var(--krimi);border-radius:var(--zawya-kbira);max-width:460px;width:100%;
+  padding:var(--m5);box-shadow:var(--zil-kbir);border-top:6px solid var(--sufr);
+  transform:translateY(10px) scale(.98);transition:transform .22s;
+}
+.tanbih-sitar.fath .tanbih-sanduq{transform:none}
+.tanbih-alam{ /* الاسم في HTML و JS واحد: alam — الكلاس القديم كان 3alam ومكانش بيلاقي حاجة */
+  width:52px;height:52px;border-radius:50%;background:var(--dam);color:var(--sufr);
+  display:grid;place-items:center;font-size:1.5rem;margin-bottom:var(--m3);
+}
+.tanbih-sanduq h2{font-size:1.35rem;color:var(--dam-ghame2);margin-bottom:var(--m2)}
+.tanbih-sanduq p{font-size:.95rem;color:var(--ink);line-height:1.75}
+.tanbih-sanduq p.saghir{font-size:.85rem;color:var(--ink-khamid)}
+.tanbih-sanduq .zar{margin-top:var(--m4);width:100%}
+
+/* رابط الشغل: زرار نصي بمساحة لمس 44px زي باقي الأزرار */
+.tanbih-rabet{
+  display:flex;align-items:center;justify-content:center;
+  /* flex:none + padding صريح: الـ flex الأب كان بيضغط الزرار لـ 43px */
+  flex:none;min-height:var(--lams);padding-block:4px;margin-top:var(--m2);
+  font-weight:800;color:var(--dam);text-decoration:underline;
+}
