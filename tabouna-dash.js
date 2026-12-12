@@ -327,10 +327,10 @@ function se33arMo3ayna() {
         const w = makan.mo3ayna.contentWindow;
         const q = w && w.document.getElementById("menyu");
         if (q) {
-          const y = q.getBoundingClientRect().top + (w.scrollY || w.document.body.scrollTop);
-          // صفحة العرض بتسكرول على body مش على window
-          w.scrollTo({ top: y, behavior: "smooth" });
-          w.document.body.scrollTo({ top: y, behavior: "smooth" });
+          // smooth على صفحة العرض بيخلي السكرول ما يوصلش، فبنلغيه لحظة النزول
+          const d = w.document;
+          d.documentElement.style.scrollBehavior = "auto";
+          q.scrollIntoView({ behavior: "auto", block: "start" });
         }
       } catch { /* فريم من أصل تاني: نسيبها */ }
     }, ms)
