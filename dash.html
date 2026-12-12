@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة صاحب المطعم — طابونة البلد (نموذج)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/tabouna-logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Aref+Ruqaa:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tabouna-dash.css?v=1">
+</head>
+<body>
+
+<header class="dash-ras">
+  <div class="dash-3alam">
+    <svg viewBox="0 0 240 128" aria-hidden="true"><circle cx="120" cy="64" r="52" fill="#6E1220"/><circle cx="120" cy="64" r="47" fill="none" stroke="#F2B31C" stroke-width="2.4"/><path d="M96 88c0-15 11-28 24-28s24 13 24 28z" fill="#F2B31C"/><path d="M111 88c0-9 4-15 9-15s9 6 9 15z" fill="#6E1220"/><rect x="92" y="88" width="56" height="5" rx="2.5" fill="#F2B31C"/></svg>
+  </div>
+  <div class="dash-3onwan">
+    <h1>لوحة صاحب المطعم</h1>
+    <p>طابونة البلد · <span class="wsm-namuzag">بيانات نموذج</span></p>
+  </div>
+  <nav class="dash-rubat" aria-label="روابط اللوحة">
+    <a class="zar zar-sufr" href="/" target="_blank" rel="noopener">صفحة العرض</a>
+    <button class="zar zar-khamid" type="button" data-khurug hidden>خروج</button>
+  </nav>
+</header>
+
+<main class="dash-makan">
+
+  <!-- الدخول -->
+  <section class="dash-dukhul" data-dukhul>
+    <form class="dash-kart" data-form-dukhul novalidate>
+      <h2>دخول المالك</h2>
+      <p>التعديل محمي. الزوار بيشوفوا المنيو قراءة بس.</p>
+      <label class="dash-hagl">
+        <span>كلمة السر</span>
+        <input type="password" inputmode="numeric" autocomplete="current-password" name="sirr" required>
+      </label>
+      <button class="zar zar-dam" type="submit">دخول</button>
+      <p class="dash-ghalat" data-ghalat-dukhul role="alert"></p>
+    </form>
+  </section>
+
+  <!-- المحرر -->
+  <section class="dash-muharrir" data-muharrir hidden>
+    <div class="dash-sharit">
+      <div class="dash-sharit-nass">
+        <strong data-hala-nass>جاهز</strong>
+        <span data-akhbar>آخر تحديث: —</span>
+        <span class="dash-3arida">عدّل أي اسم أو سعر، اضغط حفظ، وصفحة العرض تتحدث لوحدها في ٣ ثواني.</span>
+      </div>
+      <div class="dash-sharit-azrar">
+        <button class="zar zar-dam" type="button" data-hifz>حفظ التعديلات</button>
+        <button class="zar zar-khamid" type="button" data-rgou3>رجّع البيانات الأصلية</button>
+      </div>
+    </div>
+
+    <div class="dash-jism">
+      <div class="dash-tahrir" data-tahrir></div>
+
+      <aside class="dash-mo3ayna" aria-label="معاينة صفحة العرض">
+        <div class="dash-mo3ayna-ras">
+          <span>معاينة صفحة العرض</span>
+          <button class="dash-tahdith" type="button" data-haddith-mo3ayna title="حدّث المعاينة">تحديث</button>
+        </div>
+        <iframe data-mo3ayna src="/#menyu" title="صفحة العرض" loading="lazy"></iframe>
+      </aside>
+    </div>
+  </section>
+
+</main>
+
+<div class="dash-tanbih" data-tost role="status" aria-live="polite"></div>
+
+<script type="module" src="tabouna-dash.js?v=1"></script>
+</body>
+</html>
