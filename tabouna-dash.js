@@ -260,7 +260,8 @@ function haddithMo3ayna() {
   makan.mo3ayna.addEventListener("load", () => {
     if (!se33arMo3ayna.marra) {
       se33arMo3ayna.marra = true;
-      window.scrollTo(0, 0); // الـ # جوه الفريم بيزحلق الصفحة الأم، فبنرجّعها لأولها مرة واحدة
+      // الـ # جوه الفريم بيزحلق الصفحة الأم، فبنرجّعها لأولها مرة واحدة بعد ما الفريم يستقر
+      setTimeout(() => window.scrollTo({ top: 0, behavior: "instant" }), 400);
     }
   });
 }
